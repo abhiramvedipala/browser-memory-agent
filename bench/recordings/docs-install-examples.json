@@ -87,7 +87,7 @@
           "href": "/docs/page/install"
         },
         "cssCandidates": [
-          "details:nth-of-type(1) > ul > li:nth-of-type(1) > a"
+          "details:nth-of-type(1) > details:nth-of-type(1) > ul > li:nth-of-type(1) > a"
         ],
         "bbox": {
           "x": 192,

@@ -67,6 +67,17 @@ describe('replay on unmutated pages', () => {
   });
 });
 
+describe('css-only baseline', () => {
+  it('replays every golden flow on unmutated pages, so its failures elsewhere come from the mutations', async () => {
+    const failed: string[] = [];
+    for (const rec of recs) {
+      const res = await replayWorkflow(importRecording(store, rec), opts({ strategy: 'css-only' }));
+      if (!evaluateSuccess(flow(rec.flowId), await fetchState(srv.url, res.sid))) failed.push(rec.flowId);
+    }
+    expect(failed).toEqual([]);
+  });
+});
+
 describe('approval gate end to end', () => {
   it('a denied approval stops before the submit and leaves the submission count at 0', async () => {
     const res = await replayWorkflow(wf('helpdesk-billing'), opts({ approval: new DenyAllProvider() }));

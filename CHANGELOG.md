@@ -68,3 +68,4 @@ One entry per merged PR, grouped by phase.
 
 ## Phase 5
 - Benchmark runner and bench smoke (#13): npm run bench runs every strategy, level, benchmark seed, single operator and a denial pass into resumable JSON lines on two browser contexts; npm run bench:smoke replaces the echo stub in check.sh and CI and fails on any unapproved POST or non-local request.
+- Recorded CSS paths are unique, so css-only passes unmutated pages (#15): The recorded CSS path now climbs until it matches one element; golden flows re-recorded and thresholds re-tuned on seeds 0-2. Found by the first full benchmark run, where css-only reached only 85% with no mutation.
