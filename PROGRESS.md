@@ -48,6 +48,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 ## Phase 5: Benchmark, results and docs
 - [x] Benchmark runner and bench smoke (GitHub #13)
 - [x] Recorded CSS paths are unique, so css-only passes unmutated pages (GitHub #15)
+- [x] Benchmark report: RESULTS.md tables and charts (GitHub #17)
 <!-- phase-5 -->
 
 ## Needs me

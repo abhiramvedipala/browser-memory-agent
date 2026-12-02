@@ -280,3 +280,12 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] The path matches exactly one element
   - [x] css-only replays all 20 golden flows unmutated
   - [x] Re-recorded and re-tuned on seeds 0-2 only
+
+## #33 Benchmark report: RESULTS.md tables and charts
+- Label: feature | Milestone: Phase 5 | Branch: `phase-5/bench-report` | GitHub: #17 | Status: fixed
+- Acceptance checks:
+  - [x] Rates with confidence intervals per strategy and level
+  - [x] Per-operator success and baseline wins
+  - [x] Targets in the first paragraph
+  - [x] Two charts
+  - [x] Retry, safety, spend and test counts

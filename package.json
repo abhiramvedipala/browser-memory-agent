@@ -18,6 +18,7 @@
     "demo": "tsx demo-apps/main.ts",
     "bench": "tsx scripts/bench.ts",
     "bench:smoke": "tsx scripts/bench.ts --smoke",
+    "report": "tsx scripts/report.ts",
     "record:golden": "tsx scripts/record-golden.ts",
     "label:intents": "tsx scripts/label-intents.ts",
     "model:fetch": "tsx scripts/fetch-model.ts",
