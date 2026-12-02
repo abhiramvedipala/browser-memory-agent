@@ -108,3 +108,35 @@ Two refusal tests were failing on `main` although four pull requests had merged:
 
 ### Files to open
 `src/mcp/server.ts`, `tests/mcp-flows.test.ts`, `docs/mcp-transcript.md`, `src/agent/scratch.ts`.
+
+## Phase 5: benchmark, results and docs
+
+### What this phase built
+- A resumable benchmark: 2,960 replays over 20 flows, four mutation levels, single operators and a denial pass.
+- A report generator for RESULTS.md and two charts, with targets judged by code.
+- A failure analysis with five seeded, reproducible cases, and demo media generated from real runs.
+
+### Key decisions (and "why not X?")
+- Judge success from server state and safety from the server's request log. Why not the engine's own status? An agent that did the wrong thing can still finish.
+- Fix a recorder bug that weakened a baseline, re-tune on seeds 0-2 and rerun (D17). Why not leave it? css-only at 85% with no mutation was my bug, not the baseline's limit.
+- Do not touch the resolver after seeing weak results. Why not lower the threshold? The benchmark seeds would stop being a test set.
+
+### Hardest problem
+Understanding why the semantic chain barely beat the baselines. The per-operator table showed css-only at 100% on synonyms while my chain fell to 18%. The cause was my own safety check on CSS hits: it rejected correct selectors after a synonym and passed wrong siblings with similar names. Wrong siblings scored higher in cosine similarity than right synonyms, so no single threshold can separate them.
+
+### Likely questions
+1. *Your targets were missed. What did you learn?* Per-step gains do not become completed flows when a flow needs five to ten steps, and a verification step can cost more than it protects. I can show both with numbers and cases.
+2. *What would you change first?* Order the strategies by how trustworthy their evidence is: exact role and name, then id or test id, then positional CSS only if semantic ranking agrees. I would tune on new seeds and score on fresh ones.
+3. *Is the benchmark realistic?* Only partly: the mutations are synthetic and the apps are mine. It is good for comparing strategies on identical pages, not for claiming a success rate on real sites.
+4. *Why bootstrap over flows?* Replays of one flow across seeds are correlated, so resampling replays would give intervals that are too narrow.
+5. *How much money did replay save?* Not measured: no live model runs are recorded. Replay itself makes no model calls; the comparison rows say pending.
+
+### Files to open
+`RESULTS.md`, `docs/failures.md`, `src/bench/run-job.ts`, `src/bench/report.ts`, `src/resolver/strategies.ts`.
+
+## Primer
+
+- **Accessible name.** The text assistive technology announces for an element, taken from `aria-labelledby`, `aria-label`, a `<label>`, the content or `title`. It tends to survive restyling.
+- **Playwright locators.** A description that is resolved against the live page when used. `getByRole('button', { name: 'Search', exact: true })` finds elements by ARIA role and accessible name rather than by DOM path.
+- **Embeddings and cosine similarity.** A model turns text into a vector so that related meanings point in similar directions. Cosine similarity is the cosine of the angle between two vectors. It measures relatedness, not identity: "Vegan" and "Vegetarian" are close.
+- **MCP.** The Model Context Protocol: a server lists tools with typed inputs, and a client such as an assistant calls them, here over stdin and stdout.
