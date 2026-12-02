@@ -5,12 +5,15 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadavg, tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { groupedBarChart } from '../src/bench/chart.ts';
+import { KLM, perFlowTable, summaryTable } from '../src/bench/cost.ts';
+import { loadRecordings } from '../src/bench/recordings.ts';
 import { baselineWins, detailTables, levelChart, operatorChart, operatorTable, retryTable, safetyTable, sizeTable, successTable, targetTable, targets, timeTable } from '../src/bench/report.ts';
 import { readMeta, readRecords } from '../src/bench/runner.ts';
 import { ROOT } from '../src/config.ts';
 import { fixtureSpendUsd } from '../src/llm/budget.ts';
 import { DEFAULT_FIXTURE_DIR } from '../src/llm/client.ts';
 
+const recordings = loadRecordings();
 const file = join(ROOT, 'results', 'bench.jsonl');
 const records = readRecords(file);
 if (!records.length) {
@@ -83,6 +86,16 @@ ${bench}
 ${timeTable(records)}
 
 Refused steps include the retry waits (1 s, then 2 s). ${bench}
+
+## Time and cost: replay against doing it from scratch
+
+${summaryTable(records, recordings)}
+
+Time and cost saved against the from-scratch agent ${records.some((r) => r.strategy === 'scratch-agent') ? 'follow from the rows above' : 'are **not measured**: no model runs are recorded'}. Replay uses no model calls, so its model cost is zero. The person row is a keystroke-level model estimate (K ${KLM.key} s, P ${KLM.point} s, BB ${KLM.click} s, H ${KLM.home} s, M ${KLM.mental} s) that leaves out reading and page loads; it is not a measurement.
+
+${perFlowTable(records, recordings)}
+
+${bench}
 
 ## Retries
 
