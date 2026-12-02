@@ -166,16 +166,19 @@
 
   const cssEscape = (s) => (window.CSS && CSS.escape ? CSS.escape(s) : s.replace(/[^a-zA-Z0-9_-]/g, '\\$&'));
 
+  /** Up to four ancestors, then as many more as it takes to match only this element. */
   function cssPath(el) {
     const segs = [];
     let cur = el;
-    for (let depth = 0; cur && cur.nodeType === 1 && cur !== document.body && depth < 4; depth++) {
+    for (let depth = 0; cur && cur.nodeType === 1 && cur !== document.body; depth++) {
+      if (depth >= 4 && document.querySelectorAll(segs.join(' > ')).length === 1) break;
       const tag = cur.tagName.toLowerCase();
       const same = cur.parentElement ? Array.from(cur.parentElement.children).filter((c) => c.tagName === cur.tagName) : [cur];
       segs.unshift(same.length > 1 ? `${tag}:nth-of-type(${same.indexOf(cur) + 1})` : tag);
       cur = cur.parentElement;
     }
-    return segs.join(' > ');
+    const path = segs.join(' > ');
+    return document.querySelectorAll(path).length === 1 ? path : `body > ${path}`;
   }
 
   function cssCandidates(el) {
