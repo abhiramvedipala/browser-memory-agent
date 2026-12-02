@@ -53,6 +53,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 - [x] Failure analysis: five real failed or refused replays (GitHub #21)
 - [x] Demo media: replay screenshots, approval prompt, MCP session and video (GitHub #23)
 - [x] README, study guide, interview notes and limitations (GitHub #25)
+- [x] Issue mirror: describe MCP clients by kind (GitHub #27)
 <!-- phase-5 -->
 
 ## Needs me

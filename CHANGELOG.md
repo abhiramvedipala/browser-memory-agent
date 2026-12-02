@@ -74,3 +74,4 @@ One entry per merged PR, grouped by phase.
 - Failure analysis: five real failed or refused replays (#21): docs/failures.md analyses five seeded cases from the benchmark with screenshots and scores, reproducible with npm run failures; both wrong-element actions of the full chain come from its css verification step.
 - Demo media: replay screenshots, approval prompt, MCP session and video (#23): npm run demo:media regenerates screenshots of a successful heavy-mutation replay with chosen elements outlined, the approval prompt, an MCP session excerpt and docs/demo.webm; the MCP transcript is recaptured.
 - README, study guide, interview notes and limitations (#25): Full README with diagram, media, measured results and limitations; study guide with ten key commits and reading paths; Phase 5 interview notes and primer; known limitations listed.
+- Issue mirror: describe MCP clients by kind (#27): ISSUES.md describes the MCP clients by kind, matching docs/mcp.md.

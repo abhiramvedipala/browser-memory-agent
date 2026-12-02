@@ -323,3 +323,8 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] Missed targets first in Results
   - [x] Study guide complete
   - [x] Interview notes and primer
+
+## #38 Issue mirror: describe MCP clients by kind
+- Label: docs | Milestone: Phase 5 | Branch: `phase-5/issue-mirror-wording` | GitHub: #27 | Status: fixed
+- Acceptance checks:
+  - [x] Wording matches docs/mcp.md
