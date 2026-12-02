@@ -316,3 +316,10 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
 - Model-based benchmark rows are unmeasured: no live runs recorded (D8). Status: open.
 - `npm audit` reports one critical advisory in a transitive copy of `cross-spawn` (Windows command injection). Status: open.
 
+## #37 README, study guide, interview notes and limitations
+- Label: docs | Milestone: Phase 5 | Branch: `phase-5/readme-and-notes` | GitHub: #25 | Status: fixed
+- Acceptance checks:
+  - [x] README sections, diagram and Limitations
+  - [x] Missed targets first in Results
+  - [x] Study guide complete
+  - [x] Interview notes and primer
