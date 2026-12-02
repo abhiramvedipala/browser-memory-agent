@@ -23,7 +23,8 @@
     "label:intents": "tsx scripts/label-intents.ts",
     "model:fetch": "tsx scripts/fetch-model.ts",
     "tune": "tsx scripts/tune.ts",
-    "mcp:transcript": "tsx scripts/mcp-transcript.ts"
+    "mcp:transcript": "tsx scripts/mcp-transcript.ts",
+    "failures": "tsx scripts/failure-cases.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.10.0",
