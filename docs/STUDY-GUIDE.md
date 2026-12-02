@@ -38,8 +38,29 @@ How to read this repo before an interview. Updated at the end of every phase.
 25. GitHub PR #8 `phase-4/mcp-client-config`: `docs/mcp.md`, `scripts/mcp-transcript.ts`.
 26. GitHub PR #10 `phase-4/from-scratch-agent`: `src/agent/snapshot.ts`, then `scratch.ts`.
 
-## Reading paths
-- 15 minutes: `demo-apps/mutate.ts` (what the benchmark does to pages), `src/safety/allowlist.ts`, `src/memory/schema.sql`.
-- 60 minutes: add `demo-apps/server.ts`, one app plus its flow JSON, `src/bench/flows.ts`, `src/bench/metrics.ts` and their tests.
+### Phase 5: benchmark, results and docs
+27. GitHub PR #14 `phase-5/bench-runner`: `src/bench/plan.ts`, `run-job.ts`, `runner.ts`.
+28. GitHub PR #16 `phase-5/fix-css-path`: `cssPath()` in `src/page/bma-page.js`, D17.
+29. GitHub PR #18 `phase-5/bench-report`: `src/bench/report.ts`, `RESULTS.md`.
+30. GitHub PR #20 `phase-5/time-and-cost`: `src/bench/cost.ts`.
+31. GitHub PR #22 `phase-5/failure-analysis`: `docs/failures.md`.
+32. GitHub PR #24 `phase-5/demo-media`: `scripts/demo-media.ts`.
+33. GitHub PR #26 `phase-5/readme-and-notes`: `README.md`.
 
-(The ten key commits and the full paths are completed in Phase 5.)
+## The 10 commits that matter most
+| commit | why |
+|---|---|
+| `2d609a1` | the eleven mutation operators: what "the page changed" means here |
+| `1c5b29b` | the URL allowlist, the safety boundary |
+| `87db7bb` | the route guard that enforces it on every request |
+| `f65eb7d` | the css, role and semantic strategies |
+| `e0a2e12` | the chain, css verification and refusing instead of guessing |
+| `43429a7` | thresholds learn to refuse when the target is gone |
+| `2bdc55e` | what counts as a submission and who may approve it |
+| `d8608b1` | how one replay is scored: server state, hidden ids, request log |
+| `e2674f3` | the recorder bug that weakened a baseline, found by the benchmark |
+| `0d46351` | why the full chain fails where it does |
+
+## Reading paths
+- 15 minutes: the Results section of `README.md`, `docs/failures.md`, then `resolveOnce()` in `src/resolver/chain.ts` and `resolveSemantic()` in `strategies.ts`.
+- 60 minutes: add `demo-apps/mutate.ts`, `src/memory/schema.sql`, `src/safety/allowlist.ts` and `guard.ts`, `src/replay/engine.ts`, `src/replay/approval.ts`, `scripts/tune.ts` with `config/tuning-report.json`, `src/bench/run-job.ts` and `metrics.ts`, `src/mcp/server.ts`, then `DECISIONS.md` D14 to D17.
