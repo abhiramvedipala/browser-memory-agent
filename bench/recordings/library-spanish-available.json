@@ -102,7 +102,7 @@
         "bbox": {
           "x": 170,
           "y": 408,
-          "width": 127,
+          "width": 131,
           "height": 32
         },
         "frameUrl": "http://127.0.0.1:4173/library/"

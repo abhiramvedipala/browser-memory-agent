@@ -106,7 +106,7 @@
         "bbox": {
           "x": 160,
           "y": 273,
-          "width": 110,
+          "width": 114,
           "height": 32
         },
         "frameUrl": "http://127.0.0.1:4173/bookshop/search?q=rust&category="
