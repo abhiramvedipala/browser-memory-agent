@@ -289,3 +289,10 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] Targets in the first paragraph
   - [x] Two charts
   - [x] Retry, safety, spend and test counts
+
+## #34 Time and cost: replay against the from-scratch agent and a human estimate
+- Label: feature | Milestone: Phase 5 | Branch: `phase-5/time-and-cost` | GitHub: #19 | Status: fixed
+- Acceptance checks:
+  - [x] Per-flow table
+  - [x] From-scratch figures pending
+  - [x] Human estimate labelled as an estimate

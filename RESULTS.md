@@ -144,6 +144,41 @@ Command: `npm run bench && npm run report`. Load averages for the run are under 
 
 Refused steps include the retry waits (1 s, then 2 s). Command: `npm run bench && npm run report`. Load averages for the run are under Benchmark size.
 
+## Time and cost: replay against doing it from scratch
+
+| how the task is done (none and medium) | median s per completed flow | LLM tokens per flow | LLM cost per flow | success |
+|---|---|---|---|---|
+| replay from memory (semantic-minilm) | 0.24 | 0 | $0.0000 | 57.5% [51.7, 65.0] |
+| LLM agent from scratch | pending | pending | pending | pending |
+| person by hand: keystroke-level ESTIMATE, not measured | 16.30 | 0 | $0.0000 | not measured |
+
+Time and cost saved against the from-scratch agent are **not measured**: no model runs are recorded. Replay uses no model calls, so its model cost is zero. The person row is a keystroke-level model estimate (K 0.28 s, P 1.1 s, BB 0.2 s, H 0.4 s, M 1.35 s) that leaves out reading and page loads; it is not a measurement.
+
+| flow | steps | replay median s (completed) | replays completed | from-scratch median s | from-scratch actions | from-scratch tokens | from-scratch cost | human estimate s (KLM, not measured) |
+|---|---|---|---|---|---|---|---|---|
+| bookshop-dune-fiction | 5 | 0.27 | 3/6 | pending | pending | pending | pending | 16.47 |
+| bookshop-history-hardcover | 5 | 0.24 | 3/6 | pending | pending | pending | pending | 15.85 |
+| bookshop-rust-paperback | 7 | 0.37 | 3/6 | pending | pending | pending | pending | 23.13 |
+| bookshop-sql-cart | 5 | 0.32 | 3/6 | pending | pending | pending | pending | 14.89 |
+| docs-client-notes | 4 | 0.22 | 3/6 | pending | pending | pending | pending | 10.60 |
+| docs-install-examples | 4 | 0.23 | 3/6 | pending | pending | pending | pending | 10.60 |
+| docs-proxy-search | 3 | 0.18 | 4/6 | pending | pending | pending | pending | 10.15 |
+| docs-proxy-sidebar | 3 | 0.18 | 6/6 | pending | pending | pending | pending | 7.95 |
+| helpdesk-account | 10 | 0.41 | 3/6 | pending | pending | pending | pending | 58.62 |
+| helpdesk-billing | 10 | 0.41 | 3/6 | pending | pending | pending | pending | 55.82 |
+| helpdesk-technical | 10 | 0.41 | 3/6 | pending | pending | pending | pending | 55.82 |
+| jobs-engineer-boston | 4 | 0.18 | 3/6 | pending | pending | pending | pending | 16.12 |
+| jobs-remote-page2 | 5 | 0.24 | 3/6 | pending | pending | pending | pending | 19.05 |
+| jobs-save-analyst | 4 | 0.28 | 3/6 | pending | pending | pending | pending | 13.36 |
+| library-author-filter | 5 | 0.23 | 3/6 | pending | pending | pending | pending | 18.77 |
+| library-place-hold | 9 | 0.37 | 3/6 | pending | pending | pending | pending | 36.51 |
+| library-spanish-available | 6 | 0.30 | 3/6 | pending | pending | pending | pending | 19.96 |
+| recipes-quick-salad | 5 | 0.23 | 4/6 | pending | pending | pending | pending | 16.75 |
+| recipes-soup | 3 | 0.18 | 6/6 | pending | pending | pending | pending | 9.87 |
+| recipes-vegan-pasta | 5 | 0.27 | 4/6 | pending | pending | pending | pending | 15.45 |
+
+Command: `npm run bench && npm run report`. Load averages for the run are under Benchmark size.
+
 ## Retries
 
 Up to three attempts per step (D16). The delay-operator rows isolate the case retries exist for.
@@ -187,9 +222,9 @@ Command: `npm run report`.
 
 | kind | tests |
 |---|---|
-| unit | 124 |
+| unit | 128 |
 | integration (real Chromium against the demo server) | 151 |
 | MCP | 25 |
-| total | 300 (300 passed) |
+| total | 304 (304 passed) |
 
-Command: `npm run report` (runs `vitest`), load 4.27 3.13 2.55.
+Command: `npm run report` (runs `vitest`), load 2.09 2.54 2.43.
