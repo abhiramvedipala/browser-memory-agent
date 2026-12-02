@@ -21,7 +21,7 @@ npx playwright install chromium
 npm run model:fetch
 ```
 
-## Claude Code
+## Command-line client
 
 From the repo root:
 
@@ -42,9 +42,9 @@ Or in `.mcp.json` at the repo root:
 }
 ```
 
-## Claude Desktop
+## Desktop client
 
-In `claude_desktop_config.json`, with the absolute path to your clone:
+In the desktop client configuration file `claude_desktop_config.json`, with the absolute path to your clone:
 
 ```json
 {
