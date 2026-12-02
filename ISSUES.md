@@ -273,3 +273,10 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] Records carry step outcomes, time, approvals, unapproved POSTs and blocked requests
   - [x] Model strategies pending without fixtures
   - [x] bench:smoke under 3 minutes
+
+## #32 Recorded CSS paths are unique, so css-only passes unmutated pages
+- Label: bug | Milestone: Phase 5 | Branch: `phase-5/fix-css-path` | GitHub: #15 | Status: fixed
+- Acceptance checks:
+  - [x] The path matches exactly one element
+  - [x] css-only replays all 20 golden flows unmutated
+  - [x] Re-recorded and re-tuned on seeds 0-2 only
