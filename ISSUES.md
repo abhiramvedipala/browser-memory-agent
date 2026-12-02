@@ -258,3 +258,9 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] Denied approval submits nothing
   - [x] Snapshots never contain the ground-truth attribute
   - [x] Record/replay client, tested with a fake transport
+
+## #30 Phase 4 decisions, study guide and interview notes
+- Label: docs | Milestone: Phase 4 | Branch: `phase-4/docs-and-notes` | GitHub: #11 | Status: fixed
+- Acceptance checks:
+  - [x] Study guide lists the Phase 4 PRs
+  - [x] Interview notes have the Phase 4 section

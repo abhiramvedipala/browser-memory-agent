@@ -30,6 +30,14 @@ How to read this repo before an interview. Updated at the end of every phase.
 19. PR #21 `phase-3/threshold-tuning`: `scripts/tune.ts`, `config/tuning-report.json`.
 20. PR #22 `phase-3/llm-tiebreak`: `src/llm/tiebreak.ts`.
 
+### Phase 4: MCP server and the from-scratch baseline
+21. PR #24 (local numbering) `phase-4/mcp-server`: `src/mcp/server.ts`, `createMcpServer()` and `LiveRun`.
+22. GitHub PR #2 `phase-4/fix-tuning-negatives`: `scripts/tune.ts`, the target-absent rows.
+23. GitHub PR #4 `phase-4/mcp-safety`: `tests/mcp-safety.test.ts`.
+24. GitHub PR #6 `phase-4/mcp-tests`: `tests/mcp-flows.test.ts`.
+25. GitHub PR #8 `phase-4/mcp-client-config`: `docs/mcp.md`, `scripts/mcp-transcript.ts`.
+26. GitHub PR #10 `phase-4/from-scratch-agent`: `src/agent/snapshot.ts`, then `scratch.ts`.
+
 ## Reading paths
 - 15 minutes: `demo-apps/mutate.ts` (what the benchmark does to pages), `src/safety/allowlist.ts`, `src/memory/schema.sql`.
 - 60 minutes: add `demo-apps/server.ts`, one app plus its flow JSON, `src/bench/flows.ts`, `src/bench/metrics.ts` and their tests.
