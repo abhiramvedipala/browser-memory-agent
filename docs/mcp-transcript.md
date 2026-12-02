@@ -160,9 +160,9 @@ Call `replay_workflow` with `{"name":"recipes-vegan-pasta","mutation_level":"med
 ```json
 {
   "status": "failed",
-  "run_id": "b7fb4872-5887-45e0-af32-58b36e079f69",
+  "run_id": "0b0a8d88-271f-4894-9c1a-80da7b7e7dc5",
   "strategy": "semantic-minilm",
-  "duration_ms": 3746,
+  "duration_ms": 3495,
   "steps": [
     {
       "idx": 0,
@@ -203,11 +203,11 @@ Call `replay_workflow` with `{"name":"recipes-vegan-pasta","mutation_level":"med
     {
       "idx": 4,
       "strategy": "none",
-      "score": 0.5299340046203181,
-      "margin": 0.3656109462158744,
+      "score": 0.5271598579856407,
+      "margin": 0.3596243317729983,
       "retries": 2,
-      "error": "refused: css: matched div > form > div:nth-of-type(2) > button but the element does not look like the recorded one; role: 0 elements match role+name; semantic: best score 0.530 below 0.6",
-      "screenshot_path": "runs/b7fb4872-5887-45e0-af32-58b36e079f69/step-4.png"
+      "error": "refused: css: matched div > form > div:nth-of-type(2) > button but the element does not look like the recorded one; role: 0 elements match role+name; semantic: best score 0.527 below 0.59",
+      "screenshot_path": "runs/0b0a8d88-271f-4894-9c1a-80da7b7e7dc5/step-4.png"
     }
   ],
   "approvals": []
@@ -221,7 +221,7 @@ Call `replay_workflow` with `{"name":"library-place-hold"}`:
 ```json
 {
   "status": "pending_approval",
-  "run_id": "14c3ebf4-3a31-4f89-97fa-ef8df95761f0",
+  "run_id": "6d52302a-4b4c-45af-a924-7e4513721207",
   "approval_id": 1,
   "step": 9,
   "control": "Place hold",
@@ -243,7 +243,7 @@ Call `replay_workflow` with `{"name":"library-place-hold"}`:
       "value": "checked"
     }
   ],
-  "screenshot_path": "runs/14c3ebf4-3a31-4f89-97fa-ef8df95761f0/approval-9.png",
+  "screenshot_path": "runs/6d52302a-4b4c-45af-a924-7e4513721207/approval-9.png",
   "next": "call approve_submission with approve true or false"
 }
 ```
@@ -255,9 +255,9 @@ Call `approve_submission` with `{"approval_id":1,"approve":false}`:
 ```json
 {
   "status": "denied",
-  "run_id": "14c3ebf4-3a31-4f89-97fa-ef8df95761f0",
+  "run_id": "6d52302a-4b4c-45af-a924-7e4513721207",
   "strategy": "semantic-minilm",
-  "duration_ms": 345,
+  "duration_ms": 334,
   "steps": [
     {
       "idx": 0,
