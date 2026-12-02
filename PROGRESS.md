@@ -50,6 +50,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 - [x] Recorded CSS paths are unique, so css-only passes unmutated pages (GitHub #15)
 - [x] Benchmark report: RESULTS.md tables and charts (GitHub #17)
 - [x] Time and cost: replay against the from-scratch agent and a human estimate (GitHub #19)
+- [x] Failure analysis: five real failed or refused replays (GitHub #21)
 <!-- phase-5 -->
 
 ## Needs me

@@ -296,3 +296,9 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] Per-flow table
   - [x] From-scratch figures pending
   - [x] Human estimate labelled as an estimate
+
+## #35 Failure analysis: five real failed or refused replays
+- Label: docs | Milestone: Phase 5 | Branch: `phase-5/failure-analysis` | GitHub: #21 | Status: fixed
+- Acceptance checks:
+  - [x] Five real cases with screenshot, scores, cause and fix
+  - [x] Includes a case where role-only succeeded and semantic did not

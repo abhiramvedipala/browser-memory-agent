@@ -1,0 +1,57 @@
+{
+  "case": {
+    "name": "3-synonym-right-css-rejected",
+    "flowId": "bookshop-dune-fiction",
+    "level": "op",
+    "operator": "synonyms",
+    "seed": 100,
+    "step": 5
+  },
+  "recorded": {
+    "action": "click",
+    "role": "button",
+    "accessibleName": "Add to cart",
+    "expectedId": "bk.add"
+  },
+  "outcome": {
+    "kind": "refused",
+    "strategyUsed": "none",
+    "chosenName": null,
+    "chosenId": null,
+    "error": "refused: css: matched [data-testid=\"add-to-cart-btn\"] but the element does not look like the recorded one; role: 0 elements match role+name; semantic: best score 0.552 below 0.59"
+  },
+  "baselinesSucceeded": {
+    "css-only": true,
+    "role-only": false
+  },
+  "topCandidates": [
+    {
+      "idx": 2,
+      "role": "button",
+      "name": "Add to basket",
+      "score": 0.552,
+      "cosine": 0.798
+    },
+    {
+      "idx": 1,
+      "role": "link",
+      "name": "Cart",
+      "score": 0.248,
+      "cosine": 0.471
+    },
+    {
+      "idx": 3,
+      "role": "link",
+      "name": "Back to results",
+      "score": 0.164,
+      "cosine": 0.311
+    },
+    {
+      "idx": 0,
+      "role": "link",
+      "name": "Start page",
+      "score": 0.088,
+      "cosine": 0.167
+    }
+  ]
+}

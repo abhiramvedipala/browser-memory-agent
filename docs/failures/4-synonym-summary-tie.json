@@ -1,0 +1,64 @@
+{
+  "case": {
+    "name": "4-synonym-summary-tie",
+    "flowId": "docs-client-notes",
+    "level": "op",
+    "operator": "synonyms",
+    "seed": 102,
+    "step": 2
+  },
+  "recorded": {
+    "action": "click",
+    "role": "button",
+    "accessibleName": "API",
+    "expectedId": "dc.sub.api"
+  },
+  "outcome": {
+    "kind": "refused",
+    "strategyUsed": "none",
+    "chosenName": null,
+    "chosenId": null,
+    "error": "refused: css: matched aside > details:nth-of-type(2) > details:nth-of-type(1) > summary but the element does not look like the recorded one; role: 0 summaries with that name; semantic: best score 0.495 below 0.59"
+  },
+  "baselinesSucceeded": {
+    "css-only": true,
+    "role-only": false
+  },
+  "topCandidates": [
+    {
+      "idx": 1,
+      "role": "button",
+      "name": "Handbook",
+      "score": 0.495,
+      "cosine": 0.69
+    },
+    {
+      "idx": 2,
+      "role": "button",
+      "name": "Reference",
+      "score": 0.483,
+      "cosine": 0.668
+    },
+    {
+      "idx": 3,
+      "role": "button",
+      "name": "Interfaces",
+      "score": 0.471,
+      "cosine": 0.645
+    },
+    {
+      "idx": 4,
+      "role": "button",
+      "name": "Errors",
+      "score": 0.445,
+      "cosine": 0.596
+    },
+    {
+      "idx": 6,
+      "role": "button",
+      "name": "Find in docs",
+      "score": 0.384,
+      "cosine": 0.48
+    }
+  ]
+}

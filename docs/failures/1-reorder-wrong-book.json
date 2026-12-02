@@ -1,0 +1,67 @@
+{
+  "case": {
+    "name": "1-reorder-wrong-book",
+    "flowId": "bookshop-dune-fiction",
+    "level": "op",
+    "operator": "reorder",
+    "seed": 102,
+    "step": 4
+  },
+  "recorded": {
+    "action": "click",
+    "role": "link",
+    "accessibleName": "Dune",
+    "expectedId": "bk.res.8"
+  },
+  "outcome": {
+    "kind": "wrong",
+    "strategyUsed": "css",
+    "chosenName": "Dune Messiah",
+    "chosenId": "bk.res.9",
+    "error": null
+  },
+  "baselinesSucceeded": {
+    "css-only": false,
+    "role-only": true
+  },
+  "topCandidates": [
+    {
+      "idx": 8,
+      "role": "link",
+      "name": "Dune",
+      "score": 0.721,
+      "cosine": 0.769
+    },
+    {
+      "idx": 7,
+      "role": "link",
+      "name": "Dune Messiah",
+      "score": 0.592,
+      "cosine": 0.876
+    },
+    {
+      "idx": 0,
+      "role": "link",
+      "name": "Home",
+      "score": 0.302,
+      "cosine": 0.323
+    },
+    {
+      "idx": 1,
+      "role": "link",
+      "name": "Cart",
+      "score": 0.276,
+      "cosine": 0.274
+    },
+    {
+      "idx": 5,
+      "role": "textbox",
+      "name": "Search books",
+      "score": 0.181,
+      "cosine": 0.344
+    }
+  ],
+  "verifyCosine": 0.834,
+  "verifyMin": 0.8,
+  "chosenGroundTruth": "bk.res.9"
+}
