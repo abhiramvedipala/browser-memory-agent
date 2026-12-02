@@ -1,0 +1,66 @@
+{
+  "case": {
+    "name": "2-medium-wrong-checkbox",
+    "flowId": "recipes-vegan-pasta",
+    "level": "medium",
+    "seed": 101,
+    "step": 3
+  },
+  "recorded": {
+    "action": "check",
+    "role": "checkbox",
+    "accessibleName": "Vegan",
+    "expectedId": "rc.diet.vegan"
+  },
+  "outcome": {
+    "kind": "wrong",
+    "strategyUsed": "css",
+    "chosenName": "Vegetarian",
+    "chosenId": "rc.diet.vegetarian",
+    "error": null
+  },
+  "baselinesSucceeded": {
+    "css-only": false,
+    "role-only": false
+  },
+  "topCandidates": [
+    {
+      "idx": 2,
+      "role": "checkbox",
+      "name": "Vegan",
+      "score": 0.947,
+      "cosine": 1
+    },
+    {
+      "idx": 3,
+      "role": "checkbox",
+      "name": "Vegetarian",
+      "score": 0.599,
+      "cosine": 0.888
+    },
+    {
+      "idx": 4,
+      "role": "checkbox",
+      "name": "Gluten-free",
+      "score": 0.454,
+      "cosine": 0.613
+    },
+    {
+      "idx": 8,
+      "role": "link",
+      "name": "Vegan Pesto Pasta",
+      "score": 0.208,
+      "cosine": 0.396
+    },
+    {
+      "idx": 5,
+      "role": "textbox",
+      "name": "Search recipes",
+      "score": 0.172,
+      "cosine": 0.328
+    }
+  ],
+  "verifyCosine": 0.881,
+  "verifyMin": 0.8,
+  "chosenGroundTruth": "rc.diet.vegetarian"
+}

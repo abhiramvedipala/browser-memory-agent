@@ -1,0 +1,63 @@
+{
+  "case": {
+    "name": "5-heavy-margin-refusal",
+    "flowId": "helpdesk-billing",
+    "level": "heavy",
+    "seed": 100,
+    "step": 3
+  },
+  "recorded": {
+    "action": "fill",
+    "role": "textbox",
+    "accessibleName": "Contact email",
+    "expectedId": "hd.email"
+  },
+  "outcome": {
+    "kind": "refused",
+    "strategyUsed": "none",
+    "chosenName": null,
+    "chosenId": null,
+    "error": "refused: css: no recorded selector matched exactly one element with the right role; role: 0 elements match role+name; semantic: best score 0.589 below 0.59"
+  },
+  "baselinesSucceeded": {
+    "css-only": false,
+    "role-only": false
+  },
+  "topCandidates": [
+    {
+      "idx": 2,
+      "role": "textbox",
+      "name": "Email",
+      "score": 0.589,
+      "cosine": 0.868
+    },
+    {
+      "idx": 3,
+      "role": "textbox",
+      "name": "Email (alternate)",
+      "score": 0.574,
+      "cosine": 0.84
+    },
+    {
+      "idx": 4,
+      "role": "textbox",
+      "name": "Your name",
+      "score": 0.488,
+      "cosine": 0.677
+    },
+    {
+      "idx": 5,
+      "role": "textbox",
+      "name": "Your name (alternate)",
+      "score": 0.469,
+      "cosine": 0.64
+    },
+    {
+      "idx": 6,
+      "role": "button",
+      "name": "Continue",
+      "score": 0.157,
+      "cosine": 0.298
+    }
+  ]
+}
