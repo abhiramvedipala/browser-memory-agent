@@ -1,0 +1,25 @@
+{
+  "sessions": [
+    {
+      "startedAt": "2026-12-02T06:57:44.585Z",
+      "wallMs": 1580452,
+      "jobsRun": 2960,
+      "loadStart": [
+        1.9541015625,
+        2.4384765625,
+        2.4345703125
+      ],
+      "loadEnd": [
+        2.11767578125,
+        2.13037109375,
+        2.13623046875
+      ],
+      "node": "v22.23.5",
+      "machine": "Apple M4, 10 cores, darwin arm64"
+    }
+  ],
+  "pending": {
+    "semantic-minilm+llm": 240,
+    "scratch-agent": 40
+  }
+}
