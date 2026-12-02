@@ -264,3 +264,12 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
 - Acceptance checks:
   - [x] Study guide lists the Phase 4 PRs
   - [x] Interview notes have the Phase 4 section
+
+## #31 Benchmark runner and bench smoke
+- Label: feature | Milestone: Phase 5 | Branch: `phase-5/bench-runner` | GitHub: #13 | Status: fixed
+- Acceptance checks:
+  - [x] npm run bench is resumable with at most 2 contexts
+  - [x] Benchmark seeds 100-102
+  - [x] Records carry step outcomes, time, approvals, unapproved POSTs and blocked requests
+  - [x] Model strategies pending without fixtures
+  - [x] bench:smoke under 3 minutes
