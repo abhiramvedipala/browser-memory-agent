@@ -1,6 +1,6 @@
 # Progress
 
-Status board. Updated after every merged PR (local PR numbers until the GitHub repo exists).
+Status board. Updated after every merged PR (PR numbers up to #26 are the local numbering from before the GitHub repo existed).
 
 ## Phase 1: Demo apps, store and harness
 - [x] scaffold (on `main`)
@@ -41,11 +41,11 @@ Status board. Updated after every merged PR (local PR numbers until the GitHub r
 - [x] MCP tools validate every URL against the allowlist (PR #26)
 - [x] In-process MCP client tests for the full tool flow (GitHub #5)
 - [x] MCP client config and a real session transcript (GitHub #7)
+- [x] From-scratch LLM agent baseline with step and token limits (GitHub #9)
 <!-- phase-4 -->
 
 ## Phase 5: Benchmark, results and docs
 <!-- phase-5 -->
 
 ## Needs me
-- Create the GitHub repo `abhiramvedipala/browser-memory-agent` (private), then push `main` first, wait for CI, then tags and branches at most three at a time. Issues and PRs live in `ISSUES.md` and `docs/pr/` until then.
-- `ANTHROPIC_API_KEY`, only to record LLM fixtures (hard cap $2). Pending recordings: `LLM_MODE=record npm run label:intents` (about 20 small calls), the `llm` tie-break fixtures and the from-scratch agent fixtures (Phases 3 and 4). Until then those rows are marked pending in RESULTS.md.
+- Optional: an API key, only to record LLM fixtures (hard cap $2). Pending recordings: step intent labels (`LLM_MODE=record npm run label:intents`), the tie-break fixtures and the from-scratch agent fixtures. Until then those rows are marked pending in RESULTS.md.
