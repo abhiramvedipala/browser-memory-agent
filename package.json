@@ -24,7 +24,8 @@
     "model:fetch": "tsx scripts/fetch-model.ts",
     "tune": "tsx scripts/tune.ts",
     "mcp:transcript": "tsx scripts/mcp-transcript.ts",
-    "failures": "tsx scripts/failure-cases.ts"
+    "failures": "tsx scripts/failure-cases.ts",
+    "demo:media": "tsx scripts/demo-media.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.10.0",

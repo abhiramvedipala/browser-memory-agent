@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
-import type { Browser, ElementHandle, Page } from 'playwright';
+import type { Browser, BrowserContextOptions, ElementHandle, Page } from 'playwright';
 import { RUNS_DIR } from '../config.ts';
 import { interpolate } from '../bench/flows.ts';
 import type { Store } from '../memory/store.ts';
@@ -44,6 +44,8 @@ export interface ReplayOptions {
   /** Use this id for the run row (the MCP server hands it out before the replay starts). */
   runId?: string;
   headless?: boolean;
+  /** Extra browser context settings, such as video recording. The route guard is installed regardless. */
+  contextOptions?: BrowserContextOptions;
   log?: (line: string) => void;
 }
 
@@ -133,7 +135,7 @@ export async function replayWorkflow(workflow: Workflow, o: ReplayOptions): Prom
   const results: StepResult[] = [];
   let status: ReplaySummary['status'] = 'success';
 
-  const { context, stats } = await newGuardedContext(o.browser, allowlist);
+  const { context, stats } = await newGuardedContext(o.browser, allowlist, o.contextOptions);
   try {
     await context.addCookies([{ name: 'bma_sid', value: sid, url: o.base }]);
     await installPageScript(context);
