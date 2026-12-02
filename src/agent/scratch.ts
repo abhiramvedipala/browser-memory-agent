@@ -1,5 +1,5 @@
 // The "no memory" baseline: an LLM agent that gets only the task sentence and page tools, and works
-// out every click again on every run. Same guarded browser context as replay.
+// out every click again on every run. Same guarded browser context and approval gate as replay.
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import type { Browser, Page } from 'playwright';
@@ -7,9 +7,10 @@ import { RUNS_DIR } from '../config.ts';
 import { DEFAULT_MODEL, type LlmClient } from '../llm/client.ts';
 import type { ContentBlock, LlmMessage } from '../llm/types.ts';
 import type { Store } from '../memory/store.ts';
+import type { Action } from '../memory/types.ts';
 import { installPageScript } from '../recorder/page-script.ts';
 import { candidateLocator } from '../replay/candidates.ts';
-import type { ApprovalProvider } from '../replay/approval.ts';
+import { gateStep, needsApproval, readFormInfo, type ApprovalProvider } from '../replay/approval.ts';
 import { Allowlist } from '../safety/allowlist.ts';
 import { newGuardedContext } from '../safety/guard.ts';
 import { snapshotPage } from './snapshot.ts';
@@ -36,7 +37,7 @@ export interface ScratchOptions {
   runsDir?: string;
 }
 
-export type ScratchStatus = 'done' | 'step_limit' | 'token_limit';
+export type ScratchStatus = 'done' | 'step_limit' | 'token_limit' | 'denied';
 
 export interface ScratchResult {
   runId: string;
@@ -61,6 +62,8 @@ const MAX_REPLY_TOKENS = 500;
 const ACTION_TIMEOUT_MS = 5000;
 const OLD_SNAPSHOT = '(older snapshot removed)';
 const ELEMENTS = '\nElements:\n';
+
+class Denied extends Error {}
 
 /** Keep only the newest snapshot in the history: old element numbers are useless and cost tokens. */
 export function trimHistory(messages: LlmMessage[]): void {
@@ -128,10 +131,11 @@ export async function runScratchAgent(o: ScratchOptions): Promise<ScratchResult>
         let reply = 'ok';
         try {
           if (call.name !== 'snapshot') {
-            await perform(page, call.name, call.input);
+            await perform(page, call.name, call.input, { o, runId: run.id, runDir, stepIdx: total.actions });
             o.store.addRunStep({ runId: run.id, idx: total.actions++, strategyUsed: 'llm', chosen: { tool: call.name, ...call.input } });
           }
         } catch (e) {
+          if (e instanceof Denied) throw e;
           reply = `error: ${(e as Error).message.split('\n')[0]}`;
         }
         if (i === calls.length - 1) reply = `${reply}\n${await snapshotPage(page)}`;
@@ -142,9 +146,11 @@ export async function runScratchAgent(o: ScratchOptions): Promise<ScratchResult>
     }
     finished = true;
   } catch (e) {
-    throw e;
+    if (!(e instanceof Denied)) throw e;
+    status = 'denied';
+    finished = true;
   } finally {
-    const runStatus = !finished ? 'failed' : status === 'done' ? 'success' : 'failed';
+    const runStatus = !finished ? 'failed' : status === 'done' ? 'success' : status === 'denied' ? 'denied' : 'failed';
     o.store.finishRun(run.id, runStatus, Date.now() - started);
     await context.close().catch(() => undefined);
   }
@@ -155,19 +161,26 @@ async function perform(
   page: Page,
   name: string,
   input: Record<string, unknown>,
-  ): Promise<void> {
+  ctx: { o: ScratchOptions; runId: string; runDir: string; stepIdx: number },
+): Promise<void> {
   if (!['click', 'fill', 'select', 'press'].includes(name)) throw new Error(`unknown tool ${name}`);
   const handle = await candidateLocator(page, { idx: Number(input.element) })
     .elementHandle({ timeout: 500 })
     .catch(() => null);
   if (!handle) throw new Error(`no element ${String(input.element)} on this page; take a new snapshot`);
   const value = String(input.value ?? '');
-  const key = String(input.key ?? 'Enter');
+  const key = name === 'press' ? String(input.key ?? 'Enter') : null;
 
+  if (name === 'click' || name === 'press') {
+    if (needsApproval(name as Action, key, await readFormInfo(handle))) {
+      const gate = await gateStep({ page, store: ctx.o.store, runId: ctx.runId, stepIdx: ctx.stepIdx, action: name as Action, handle, provider: ctx.o.approval, runDir: ctx.runDir });
+      if (gate.decision !== 'approved') throw new Denied(`approval ${gate.decision}`);
+    }
+  }
   const opts = { timeout: ACTION_TIMEOUT_MS };
   if (name === 'click') await handle.click(opts);
   else if (name === 'fill') await handle.fill(value, opts);
-  else if (name === 'press') await handle.press(key, opts);
+  else if (name === 'press') await handle.press(key!, opts);
   else await handle.selectOption({ label: value }, { timeout: 1000 }).catch(() => handle.selectOption({ value }, opts));
   await page.waitForLoadState('load', { timeout: ACTION_TIMEOUT_MS }).catch(() => undefined);
 }
