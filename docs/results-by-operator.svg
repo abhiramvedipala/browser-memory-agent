@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 792" width="860" height="792" font-family="system-ui, sans-serif" font-size="12" role="img" aria-label="Replay success with one mutation operator at a time">
+<rect width="860" height="792" fill="#fcfcfb"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#0b0b0b">Replay success with one mutation operator at a time</text>
+<rect x="16" y="37" width="10" height="10" rx="2" fill="#2a78d6"/><text x="31" y="46" fill="#52514e">css-only</text>
+<rect x="107" y="37" width="10" height="10" rx="2" fill="#eb6834"/><text x="122" y="46" fill="#52514e">role-only</text>
+<rect x="205" y="37" width="10" height="10" rx="2" fill="#eda100"/><text x="220" y="46" fill="#52514e">semantic-minilm</text>
+<line x1="110" y1="58" x2="110" y2="770" stroke="#e4e3df"/><text x="110" y="784" text-anchor="middle" fill="#52514e">0%</text>
+<line x1="283.5" y1="58" x2="283.5" y2="770" stroke="#e4e3df"/><text x="283.5" y="784" text-anchor="middle" fill="#52514e">25%</text>
+<line x1="457" y1="58" x2="457" y2="770" stroke="#e4e3df"/><text x="457" y="784" text-anchor="middle" fill="#52514e">50%</text>
+<line x1="630.5" y1="58" x2="630.5" y2="770" stroke="#e4e3df"/><text x="630.5" y="784" text-anchor="middle" fill="#52514e">75%</text>
+<line x1="804" y1="58" x2="804" y2="770" stroke="#e4e3df"/><text x="804" y="784" text-anchor="middle" fill="#52514e">100%</text>
+<text x="100" y="92" text-anchor="end" fill="#0b0b0b">synonyms</text>
+<path d="M110 64h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="75" font-size="11" fill="#52514e">100%</text>
+<path d="M110 80h30.700000000000003a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-30.700000000000003z" fill="#eb6834"/>
+<text x="150.7" y="91" font-size="11" fill="#52514e">5%</text>
+<path d="M110 96h123.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-123.2z" fill="#eda100"/>
+<text x="243.2" y="107" font-size="11" fill="#52514e">18%</text>
+<text x="100" y="156" text-anchor="end" fill="#0b0b0b">labels</text>
+<path d="M110 128h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="139" font-size="11" fill="#52514e">100%</text>
+<path d="M110 144h111.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-111.7z" fill="#eb6834"/>
+<text x="231.7" y="155" font-size="11" fill="#52514e">17%</text>
+<path d="M110 160h250.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-250.5z" fill="#eda100"/>
+<text x="370.5" y="171" font-size="11" fill="#52514e">37%</text>
+<text x="100" y="220" text-anchor="end" fill="#0b0b0b">decoy</text>
+<path d="M110 192h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="203" font-size="11" fill="#52514e">100%</text>
+<path d="M110 208h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="219" font-size="11" fill="#52514e">100%</text>
+<path d="M110 224h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="235" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="284" text-anchor="end" fill="#0b0b0b">move</text>
+<path d="M110 256h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="267" font-size="11" fill="#52514e">100%</text>
+<path d="M110 272h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="283" font-size="11" fill="#52514e">100%</text>
+<path d="M110 288h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="299" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="348" text-anchor="end" fill="#0b0b0b">reorder</text>
+<path d="M110 320h447.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-447.1z" fill="#2a78d6"/>
+<text x="567.1" y="331" font-size="11" fill="#52514e">65%</text>
+<path d="M110 336h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="347" font-size="11" fill="#52514e">100%</text>
+<path d="M110 352h678.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-678.4z" fill="#eda100"/>
+<text x="798.4" y="363" font-size="11" fill="#52514e">98%</text>
+<text x="100" y="412" text-anchor="end" fill="#0b0b0b">wrap</text>
+<path d="M110 384h250.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-250.5z" fill="#2a78d6"/>
+<text x="370.5" y="395" font-size="11" fill="#52514e">37%</text>
+<path d="M110 400h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="411" font-size="11" fill="#52514e">100%</text>
+<path d="M110 416h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="427" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="476" text-anchor="end" fill="#0b0b0b">delay</text>
+<path d="M110 448h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="459" font-size="11" fill="#52514e">100%</text>
+<path d="M110 464h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="475" font-size="11" fill="#52514e">100%</text>
+<path d="M110 480h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="491" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="540" text-anchor="end" fill="#0b0b0b">urlpath</text>
+<path d="M110 512h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="523" font-size="11" fill="#52514e">100%</text>
+<path d="M110 528h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="539" font-size="11" fill="#52514e">100%</text>
+<path d="M110 544h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="555" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="604" text-anchor="end" fill="#0b0b0b">testids</text>
+<path d="M110 576h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="587" font-size="11" fill="#52514e">100%</text>
+<path d="M110 592h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="603" font-size="11" fill="#52514e">100%</text>
+<path d="M110 608h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="619" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="668" text-anchor="end" fill="#0b0b0b">classes</text>
+<path d="M110 640h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="651" font-size="11" fill="#52514e">100%</text>
+<path d="M110 656h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="667" font-size="11" fill="#52514e">100%</text>
+<path d="M110 672h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="683" font-size="11" fill="#52514e">100%</text>
+<text x="100" y="732" text-anchor="end" fill="#0b0b0b">ids</text>
+<path d="M110 704h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#2a78d6"/>
+<text x="810" y="715" font-size="11" fill="#52514e">100%</text>
+<path d="M110 720h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eb6834"/>
+<text x="810" y="731" font-size="11" fill="#52514e">100%</text>
+<path d="M110 736h690a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-690z" fill="#eda100"/>
+<text x="810" y="747" font-size="11" fill="#52514e">100%</text>
+</svg>
