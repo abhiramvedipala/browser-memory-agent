@@ -46,6 +46,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 <!-- phase-4 -->
 
 ## Phase 5: Benchmark, results and docs
+- [x] Benchmark runner and bench smoke (GitHub #13)
 <!-- phase-5 -->
 
 ## Needs me

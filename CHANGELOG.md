@@ -65,3 +65,6 @@ One entry per merged PR, grouped by phase.
 - MCP client config and a real session transcript: docs/mcp.md with ready client config for bma mcp and a real stdio session transcript produced by npm run mcp:transcript; fixes a doubled 'refused:' prefix.
 - From-scratch LLM agent baseline with step and token limits (#9): Memory-less LLM agent with snapshot, click, fill, select and press tools in the same guarded context, 25-turn and 80k-token limits, the same approval gate as replay, and only the newest snapshot kept in history.
 - Phase 4 decisions, study guide and interview notes (#11): Phase 4 reading order in the study guide and the Phase 4 interview notes.
+
+## Phase 5
+- Benchmark runner and bench smoke (#13): npm run bench runs every strategy, level, benchmark seed, single operator and a denial pass into resumable JSON lines on two browser contexts; npm run bench:smoke replaces the echo stub in check.sh and CI and fails on any unapproved POST or non-local request.
