@@ -42,6 +42,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 - [x] In-process MCP client tests for the full tool flow (GitHub #5)
 - [x] MCP client config and a real session transcript (GitHub #7)
 - [x] From-scratch LLM agent baseline with step and token limits (GitHub #9)
+- [x] Phase 4 decisions, study guide and interview notes (GitHub #11)
 <!-- phase-4 -->
 
 ## Phase 5: Benchmark, results and docs

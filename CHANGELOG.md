@@ -64,3 +64,4 @@ One entry per merged PR, grouped by phase.
 - In-process MCP client tests for the full tool flow: In-process MCP client tests: list, get, replay to success, replay to pending_approval then deny (0 submissions) or approve (1 submission), external URL rejected.
 - MCP client config and a real session transcript: docs/mcp.md with ready client config for bma mcp and a real stdio session transcript produced by npm run mcp:transcript; fixes a doubled 'refused:' prefix.
 - From-scratch LLM agent baseline with step and token limits (#9): Memory-less LLM agent with snapshot, click, fill, select and press tools in the same guarded context, 25-turn and 80k-token limits, the same approval gate as replay, and only the newest snapshot kept in history.
+- Phase 4 decisions, study guide and interview notes (#11): Phase 4 reading order in the study guide and the Phase 4 interview notes.
