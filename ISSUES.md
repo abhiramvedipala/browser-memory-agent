@@ -246,7 +246,7 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
 ## #28 MCP client config and a real session transcript
 - Label: docs | Milestone: Phase 4 | Branch: `phase-4/mcp-client-config` | GitHub: #7 | Status: fixed
 - Acceptance checks:
-  - [ ] docs/mcp.md has ready config for Claude Code and Claude Desktop pointing at bma mcp
+  - [ ] docs/mcp.md has ready config for command-line and desktop MCP clients pointing at bma mcp
   - [ ] A real stdio session against the demo apps is captured by a script
   - [ ] Works with no API key
 
@@ -323,3 +323,8 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [x] Missed targets first in Results
   - [x] Study guide complete
   - [x] Interview notes and primer
+
+## #38 Issue mirror: describe MCP clients by kind
+- Label: docs | Milestone: Phase 5 | Branch: `phase-5/issue-mirror-wording` | GitHub: #27 | Status: fixed
+- Acceptance checks:
+  - [x] Wording matches docs/mcp.md
