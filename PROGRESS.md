@@ -52,6 +52,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 - [x] Time and cost: replay against the from-scratch agent and a human estimate (GitHub #19)
 - [x] Failure analysis: five real failed or refused replays (GitHub #21)
 - [x] Demo media: replay screenshots, approval prompt, MCP session and video (GitHub #23)
+- [x] README, study guide, interview notes and limitations (GitHub #25)
 <!-- phase-5 -->
 
 ## Needs me

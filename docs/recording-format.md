@@ -37,7 +37,7 @@ A recorded workflow is stored in SQLite (`src/memory/schema.sql`, migrated by `P
 | `nearbyText` | Context joined with ` | `: fieldset legend, heading of the enclosing list item or card, form name, nearest preceding heading, sibling labels. |
 | `tag`, `inputType` | Tag name and `type` attribute for inputs. |
 | `attrs` | Allowlisted attributes only: `name`, `type`, `href` (path and query), `value`, `role`, `aria-selected`, `aria-expanded`, `autocomplete`, `for`. Never `class`, `id`, `data-*`. |
-| `cssCandidates` | Up to three selectors, best first: `#id`, `[data-testid="..."]`, a short structural path. |
+| `cssCandidates` | Up to three selectors, best first: `#id`, `[data-testid="..."]`, a structural path of at least four levels where needed, lengthened until it matches only this element. |
 | `bbox` | Bounding box at record time (layout dependent, informational). |
 | `frameUrl` | Page URL at record time. |
 
