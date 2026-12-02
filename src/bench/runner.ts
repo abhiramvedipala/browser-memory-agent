@@ -65,7 +65,9 @@ export interface RunOptions {
 export async function runBenchmark(o: RunOptions): Promise<{ records: BenchRecord[]; meta: BenchMeta }> {
   const log = o.log ?? (() => undefined);
   mkdirSync(dirname(o.outFile), { recursive: true });
-  const done = new Set(readRecords(o.outFile).map((r) => jobKey({ ...r, operator: r.operator })));
+  // Close a line cut off by an interrupted run, so the next record does not get glued onto it.
+  if (existsSync(o.outFile) && !/(^|\n)$/.test(readFileSync(o.outFile, 'utf8'))) appendFileSync(o.outFile, '\n');
+  const done = new Set(readRecords(o.outFile).map(jobKey));
   const meta = readMeta(o.outFile);
   meta.pending = {};
   const todo = o.jobs.filter((j) => !done.has(jobKey(j)));
