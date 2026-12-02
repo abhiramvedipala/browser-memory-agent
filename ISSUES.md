@@ -249,3 +249,12 @@ Mirror of the GitHub issues so the project reads offline. Status: open / fixed i
   - [ ] docs/mcp.md has ready config for Claude Code and Claude Desktop pointing at bma mcp
   - [ ] A real stdio session against the demo apps is captured by a script
   - [ ] Works with no API key
+
+## #29 From-scratch LLM agent baseline with step and token limits
+- Label: feature | Milestone: Phase 4 | Branch: `phase-4/from-scratch-agent` | GitHub: #9 | Status: fixed
+- Acceptance checks:
+  - [x] Five tools over the guarded context
+  - [x] Step and token limits
+  - [x] Denied approval submits nothing
+  - [x] Snapshots never contain the ground-truth attribute
+  - [x] Record/replay client, tested with a fake transport

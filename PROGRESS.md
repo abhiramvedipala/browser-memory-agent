@@ -41,6 +41,7 @@ Status board. Updated after every merged PR (PR numbers up to #26 are the local 
 - [x] MCP tools validate every URL against the allowlist (PR #26)
 - [x] In-process MCP client tests for the full tool flow (GitHub #5)
 - [x] MCP client config and a real session transcript (GitHub #7)
+- [x] From-scratch LLM agent baseline with step and token limits (GitHub #9)
 <!-- phase-4 -->
 
 ## Phase 5: Benchmark, results and docs
