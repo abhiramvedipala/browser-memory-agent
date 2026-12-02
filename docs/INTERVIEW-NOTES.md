@@ -82,3 +82,29 @@ Getting thresholds without cheating. Tuning on the benchmark seeds would inflate
 
 ### Files to open
 `src/resolver/chain.ts`, `src/resolver/strategies.ts`, `src/replay/engine.ts`, `src/replay/approval.ts`, `scripts/tune.ts`.
+
+## Phase 4: MCP server and the from-scratch baseline
+
+### What this phase built
+- A stdio MCP server with six tools: list, get, record, replay, approve and get_run.
+- Replays that pause as `pending_approval` and wait for `approve_submission`; every URL goes through the allowlist before a browser starts.
+- A client config for the server and a real stdio session captured by a script.
+- A memory-less LLM agent with five page tools, turn and token limits and the same approval gate, as the "do it from scratch" comparison.
+
+### Key decisions (and "why not X?")
+- A replay runs in the background and the tool call returns at the first pause. Why not block until the end? The approval is a second tool call, so a blocking replay would deadlock the client.
+- Approval is its own tool. Why not an `approve=true` argument on replay? The assistant would approve before anyone had seen the field summary.
+- The baseline agent sees page text plus numbered elements and only the newest snapshot (D15). Why not raw HTML? It would inflate its token cost and make replay look better than it is.
+
+### Hardest problem
+Two refusal tests were failing on `main` although four pull requests had merged: the local merge script piped the check script into `tail` and read the exit code of `tail`. The fix was to read the real exit code, and then to fix the cause of the failures: thresholds tuned only on pages where the target exists accept a wrong element when it is gone (D14).
+
+### Likely questions
+1. *What is MCP?* A protocol that lets an assistant discover and call tools a server offers, here over stdin and stdout. Each tool has a name, a description and a typed input schema.
+2. *Can an assistant skip the approval?* Not through replay: the engine blocks until `approve_submission` resolves the approval id, and a timeout counts as a denial. It can call `approve_submission` itself, so the client's own tool permission prompt is the human check there; that is a limit I state.
+3. *What stops a tool being pointed at a real site?* `checkUrl` rejects it with a clear message before a browser starts, and the route guard would abort the request anyway.
+4. *How do you compare against an agent without memory fairly?* Same pages, same browser guard, same success check from server state, and a compact page view with limits generous for these flows.
+5. *Have you measured it?* Not yet: no model calls have been recorded, so those rows are marked pending. The loop is tested with a scripted fake model.
+
+### Files to open
+`src/mcp/server.ts`, `tests/mcp-flows.test.ts`, `docs/mcp-transcript.md`, `src/agent/scratch.ts`.
